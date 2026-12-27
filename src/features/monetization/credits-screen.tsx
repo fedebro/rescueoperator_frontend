@@ -35,7 +35,6 @@ import { useIsDesktop } from '@/hooks/use-media-query';
 import { useI18nText } from '@/i18n/use-i18n-text';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Checkbox } from '@/components/ui/switch';
 import { CreditAmount } from '@/components/ui/credit-amount';
 import { DataTable, type Column } from '@/components/ui/data-table';
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog';
@@ -46,8 +45,7 @@ import { RewardedAdCard } from './ads/rewarded-card';
 import { useMonetizationPageGuard } from './gate';
 import { legalUrl } from './legal';
 import { formatPrice } from './money';
-import { PurchaseStatusChip, purchaseState } from './purchase-status';
-import { RefundRequestButton } from './refund-request';
+import { PurchaseStatusChip } from './purchase-status';
 
 type Package = z.infer<typeof CreditPackageDto>;
 type Purchase = z.infer<typeof PurchaseDto>;
@@ -192,20 +190,9 @@ export function PurchaseHistory({ purchases, packages }: { purchases: Purchase[]
     {
       id: 'status',
       header: t('status'),
-      width: '180px',
-      cell: (p) => <PurchaseStatusChip status={purchaseState(p)} />,
+      width: '150px',
+      cell: (p) => <PurchaseStatusChip status={p.status} />,
     },
-    // The column exists only while something can be refunded.
-    ...(purchases.some((p) => p.refundableUntil)
-      ? [
-          {
-            id: 'refund',
-            header: t('refund'),
-            width: '270px',
-            cell: (p: Purchase) => <RefundRequestButton purchase={p} />,
-          },
-        ]
-      : []),
   ];
   return desktop ? (
     <DataTable
@@ -221,7 +208,7 @@ export function PurchaseHistory({ purchases, packages }: { purchases: Purchase[]
       {purchases.map((p) => (
         <li
           key={p.id}
-          className="border-border bg-surface-2 flex flex-wrap items-center gap-3 rounded-md border p-3"
+          className="border-border bg-surface-2 flex items-center gap-3 rounded-md border p-3"
           data-testid="purchase-row"
         >
           <span className="min-w-0 flex-1">
@@ -231,12 +218,7 @@ export function PurchaseHistory({ purchases, packages }: { purchases: Purchase[]
             </span>
             <CreditAmount value={p.credits} label={tc('credits')} size="sm" />
           </span>
-          <PurchaseStatusChip status={purchaseState(p)} />
-          {p.refundableUntil ? (
-            <span className="basis-full">
-              <RefundRequestButton purchase={p} />
-            </span>
-          ) : null}
+          <PurchaseStatusChip status={p.status} />
         </li>
       ))}
     </ul>
@@ -363,10 +345,6 @@ function CreditsContent() {
   const qc = useQueryClient();
   const searchParams = useSearchParams();
   const { career } = useSnapshot();
-  const [waiver, setWaiver] = React.useState(false);
-  const [waiverError, setWaiverError] = React.useState(false);
-  const waiverRef = React.useRef<HTMLButtonElement>(null);
-
   const packages = useQuery({
     queryKey: qk.packages(careerId),
     queryFn: () => monetizationApi.packages(careerId),
@@ -432,25 +410,6 @@ function CreditsContent() {
     },
     onError: (e) => toast({ tone: 'danger', title: errorMessage(e) }),
   });
-  const onBuy = (pack: Package) => {
-    if (!waiver) {
-      setWaiverError(true);
-      waiverRef.current?.focus();
-      waiverRef.current?.scrollIntoView({ block: 'center' });
-      return;
-    }
-    checkout.mutate(pack);
-  };
-  const onBuyWithSavedCard = (pack: Package) => {
-    if (!waiver) {
-      setWaiverError(true);
-      waiverRef.current?.focus();
-      waiverRef.current?.scrollIntoView({ block: 'center' });
-      return;
-    }
-    chargeSaved.mutate(pack);
-  };
-
   return (
     <PageBody title={t('title')} subtitle={t('subtitle')}>
       <Card className="flex flex-wrap items-center justify-between gap-3">
@@ -469,28 +428,10 @@ function CreditsContent() {
         <SavedCardCard careerId={careerId} card={savedCard.data} loading={savedCard.isLoading} />
       )}
 
-      <Card className={cn('flex flex-col gap-2', waiverError && !waiver && 'border-danger')}>
-        <label className="flex cursor-pointer items-start gap-3 text-sm">
-          <Checkbox
-            ref={waiverRef}
-            id="withdrawal-waiver"
-            checked={waiver}
-            aria-required
-            aria-invalid={waiverError && !waiver}
-            aria-describedby="withdrawal-waiver-hint"
-            onCheckedChange={(c) => {
-              setWaiver(c === true);
-              if (c === true) setWaiverError(false);
-            }}
-            data-testid="waiver"
-          />
-          <span>
-            {t('waiver')}
-            <span className="text-brand-hover"> *</span>
-          </span>
-        </label>
-        <p id="withdrawal-waiver-hint" className="text-subtle pl-8 text-xs">
-          {t('waiverHint')}{' '}
+      <p className="text-muted flex items-start gap-2 text-sm" data-testid="no-refund-notice">
+        <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
+        <span>
+          {t('noRefund')}{' '}
           <a
             href={legalUrl('terms', locale)}
             target="_blank"
@@ -500,13 +441,8 @@ function CreditsContent() {
             {t('terms')}
             <ExternalLink className="size-3" aria-hidden />
           </a>
-        </p>
-        {waiverError && !waiver ? (
-          <p role="alert" className="text-danger pl-8 text-xs" data-testid="waiver-error">
-            {t('waiverRequired')}
-          </p>
-        ) : null}
-      </Card>
+        </span>
+      </p>
 
       {packages.isLoading ? (
         <Skeleton className="h-56" />
@@ -522,9 +458,9 @@ function CreditsContent() {
               key={pack.id}
               pack={pack}
               busy={checkout.isPending && checkout.variables?.id === pack.id}
-              onBuy={onBuy}
+              onBuy={(p) => checkout.mutate(p)}
               savedCardBusy={chargeSaved.isPending && chargeSaved.variables?.id === pack.id}
-              onBuyWithSavedCard={savedCard.data?.present ? onBuyWithSavedCard : undefined}
+              onBuyWithSavedCard={savedCard.data?.present ? (p) => chargeSaved.mutate(p) : undefined}
             />
           ))}
         </ul>

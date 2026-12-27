@@ -59,18 +59,15 @@
       "PAID": "Payé, crédit en cours",
       "CREDITED": "Crédité",
       "FAILED": "Échoué",
-      "REFUNDED": "Remboursé",
-      "REFUND_REQUESTED": "Remboursement en cours"
+      "REFUNDED": "Remboursé"
     },
     "shop": {
       "title": "Recharger des Crédits",
       "subtitle": "Soutenez le jeu et donnez un coup de pouce à votre centre. Facultatif, toujours.",
       "balance": "Solde actuel",
       "purchasedBalance": "dont achetés : {credits} (dépensés en dernier)",
-      "waiver": "Je demande la livraison immédiate des Crédits et je reconnais qu’en les utilisant je perds mon droit de rétractation.",
-      "waiverHint": "Si vous ne les utilisez pas, vous avez 14 jours pour vous rétracter et être remboursé, depuis l’historique des achats ci-dessous. Détails dans les",
+      "noRefund": "Les Crédits arrivent juste après le paiement et, une fois achetés, ne sont pas remboursables. Détails dans les",
       "terms": "Conditions d’utilisation",
-      "waiverRequired": "Vous devez cocher cette case pour acheter.",
       "packages": "Packs de Crédits",
       "fairPlay": "Les Crédits achetés ne débloquent ni niveaux ni expérience : la progression se gagne en jouant.",
       "payment": "Le paiement s’effectue sur une page sécurisée de notre prestataire ; les prix incluent la TVA.",
@@ -91,8 +88,7 @@
         "date": "Date d’achat",
         "package": "Pack",
         "price": "Prix",
-        "status": "État",
-        "refund": "Rétractation"
+        "status": "État"
       },
       "savedCard": {
         "title": "Carte enregistrée",
@@ -110,16 +106,6 @@
         "charged": "Paiement réussi avec la carte enregistrée",
         "declined": "La carte enregistrée a été refusée. Réessayez ou utilisez une autre carte.",
         "requiresCheckout": "Votre banque demande une confirmation supplémentaire : terminez le paiement sur la page sécurisée."
-      },
-      "refund": {
-        "action": "Me rétracter et demander le remboursement",
-        "title": "Vous rétracter de cet achat ?",
-        "body": "Nous vous remboursons {price} sur le moyen de paiement utilisé, dans les 14 jours. Les {credits} Crédits de cet achat sont retirés immédiatement de votre solde. Vous n’avez pas à donner de motif.",
-        "until": "Possible jusqu’au {date}. Commande {order}.",
-        "confirm": "Confirmer la rétractation",
-        "done": "Demande de remboursement reçue",
-        "doneBody": "Nous vous avons envoyé une confirmation par e-mail.",
-        "refused": "Cet achat n’est plus remboursable : les 14 jours sont passés ou les Crédits ont été utilisés."
       }
     },
     "checkout": {

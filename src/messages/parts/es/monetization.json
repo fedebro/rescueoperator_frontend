@@ -59,18 +59,15 @@
       "PAID": "Pagado, acreditando",
       "CREDITED": "Acreditado",
       "FAILED": "Fallido",
-      "REFUNDED": "Reembolsado",
-      "REFUND_REQUESTED": "Reembolso en curso"
+      "REFUNDED": "Reembolsado"
     },
     "shop": {
       "title": "Recargar Créditos",
       "subtitle": "Apoya el juego y dale un impulso a tu central. Opcional, siempre.",
       "balance": "Saldo actual",
       "purchasedBalance": "de los cuales comprados: {credits} (se gastan al final)",
-      "waiver": "Pido que los Créditos se me entreguen de inmediato y reconozco que, al usarlos, pierdo el derecho de desistimiento.",
-      "waiverHint": "Si no los usas, tienes 14 días para desistir y recuperar tu dinero, desde el historial de compras de abajo. Detalles en los",
+      "noRefund": "Los Créditos llegan justo después del pago y, una vez comprados, no son reembolsables. Detalles en los",
       "terms": "Términos del servicio",
-      "waiverRequired": "Debes marcar esta casilla para comprar.",
       "packages": "Paquetes de Créditos",
       "fairPlay": "Los Créditos comprados no desbloquean niveles ni experiencia: la progresión se gana jugando.",
       "payment": "El pago se realiza en una página segura de nuestro proveedor; los precios incluyen IVA.",
@@ -91,8 +88,7 @@
         "date": "Fecha",
         "package": "Paquete",
         "price": "Precio",
-        "status": "Estado",
-        "refund": "Desistimiento"
+        "status": "Estado"
       },
       "savedCard": {
         "title": "Tarjeta guardada",
@@ -110,16 +106,6 @@
         "charged": "Pago realizado con la tarjeta guardada",
         "declined": "La tarjeta guardada fue rechazada. Vuelve a intentarlo o usa otra tarjeta.",
         "requiresCheckout": "Tu banco pide una confirmación adicional: completa el pago en la página segura."
-      },
-      "refund": {
-        "action": "Desistir y pedir el reembolso",
-        "title": "¿Quieres desistir de esta compra?",
-        "body": "Te reembolsamos {price} en el método de pago que usaste, en un plazo de 14 días. Los {credits} Créditos de esta compra se retiran de tu saldo al momento. No tienes que dar motivos.",
-        "until": "Puedes hacerlo hasta el {date}. Pedido {order}.",
-        "confirm": "Confirmar desistimiento",
-        "done": "Solicitud de reembolso recibida",
-        "doneBody": "Te hemos enviado la confirmación por correo electrónico.",
-        "refused": "Esta compra ya no se puede reembolsar: han pasado 14 días o los Créditos se han usado."
       }
     },
     "checkout": {

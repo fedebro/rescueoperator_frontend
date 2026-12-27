@@ -32,10 +32,6 @@ export const monetizationHandlers: DomainHandlers = ({
       url(`${C}/shop/purchases`),
       route((ctx) => ok(api().purchases(careerOf(ctx)))),
     ),
-    http.post(
-      url(`${C}/shop/purchases/:purchaseId/refund-request`),
-      command((ctx, _body, career) => api().requestRefund(career, String(ctx.params.purchaseId))),
-    ),
     http.get(
       url(`${C}/shop/payment-method`),
       route((ctx) => ok(api().savedPaymentMethod(careerOf(ctx)))),

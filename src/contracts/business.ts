@@ -60,15 +60,11 @@ export const CreditPackageDto = z.object({
   label: I18nText, highlight: z.enum(['NONE', 'POPULAR', 'BEST_VALUE', 'STARTER']), oneTime: z.boolean(), available: z.boolean(),
 });
 /** ★POST /shop/checkout */
-export const CheckoutBody = z.object({ packageId: z.string(), withdrawalWaiverAccepted: z.literal(true) });
+export const CheckoutBody = z.object({ packageId: z.string() });
 export const CheckoutResult = z.object({ purchaseId: publicId(IdPrefix.purchase), checkoutUrl: z.string().url() });
 export const PurchaseDto = z.object({
   id: publicId(IdPrefix.purchase), packageId: z.string(), credits: Amount, priceMinor: z.number().int(), currency: z.string(),
   status: z.enum(['CREATED', 'PAID', 'CREDITED', 'FAILED', 'REFUNDED']), createdAt: IsoDateTime, completedAt: IsoDateTime.nullable(),
-  /** Set only while the player may still withdraw (14 days, Credits unspent): the last moment to call ★POST …/refund-request. */
-  refundableUntil: IsoDateTime.nullable(),
-  /** The player withdrew: the Credits are gone and the money comes back when the provider confirms the refund (status REFUNDED). */
-  refundRequestedAt: IsoDateTime.nullable(),
 });
 
 /** ★POST /speedups — finish a managerial process now (never travel/intervention). */
@@ -324,7 +320,7 @@ export const SavedPaymentMethodDto = z.object({
 /** ★POST /shop/payment-method — opens a Checkout Session in `setup` mode to save a card for later. */
 export const SaveCardResult = z.object({ setupUrl: z.string().url() });
 /** ★POST /shop/checkout-saved — charge the saved card off-session, or fall back to a hosted checkout when it cannot. */
-export const ChargeSavedCardBody = z.object({ packageId: z.string(), withdrawalWaiverAccepted: z.literal(true) });
+export const ChargeSavedCardBody = z.object({ packageId: z.string() });
 export const ChargeSavedCardResult = z.object({
   status: z.enum(['CHARGED', 'REQUIRES_CHECKOUT', 'DECLINED']),
   purchaseId: publicId(IdPrefix.purchase),

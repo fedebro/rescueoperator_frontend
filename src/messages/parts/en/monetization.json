@@ -59,18 +59,15 @@
       "PAID": "Paid, being credited",
       "CREDITED": "Credited",
       "FAILED": "Failed",
-      "REFUNDED": "Refunded",
-      "REFUND_REQUESTED": "Refund in progress"
+      "REFUNDED": "Refunded"
     },
     "shop": {
       "title": "Buy Credits",
       "subtitle": "Support the game and give your control room a boost. Optional, always.",
       "balance": "Current balance",
       "purchasedBalance": "of which purchased: {credits} (spent last)",
-      "waiver": "I ask for the Credits to be delivered immediately and acknowledge that I lose the right of withdrawal once I use them.",
-      "waiverHint": "If you do not use them, you have 14 days to withdraw and be refunded, from the purchase history below. Details in the",
+      "noRefund": "Credits arrive right after payment and, once bought, are not refundable. Details in the",
       "terms": "Terms of Service",
-      "waiverRequired": "You must tick this box to buy.",
       "packages": "Credit packages",
       "fairPlay": "Purchased Credits never unlock levels or experience: progression is earned by playing.",
       "payment": "Payment happens on a secure page of our provider; prices include VAT.",
@@ -91,8 +88,7 @@
         "date": "Date",
         "package": "Package",
         "price": "Price",
-        "status": "Status",
-        "refund": "Withdrawal"
+        "status": "Status"
       },
       "savedCard": {
         "title": "Saved card",
@@ -110,16 +106,6 @@
         "charged": "Payment successful with the saved card",
         "declined": "The saved card was declined. Try again or use another card.",
         "requiresCheckout": "Your bank needs extra confirmation: complete the payment on the secure page."
-      },
-      "refund": {
-        "action": "Withdraw and request a refund",
-        "title": "Withdraw from this purchase?",
-        "body": "We will refund {price} to the payment method you used, within 14 days. The {credits} Credits from this purchase are removed from your balance right away. You do not need to give a reason.",
-        "until": "You can do this until {date}. Order {order}.",
-        "confirm": "Confirm withdrawal",
-        "done": "Refund request received",
-        "doneBody": "We have sent you a confirmation by e-mail.",
-        "refused": "This purchase can no longer be refunded: 14 days have passed or the Credits were used."
       }
     },
     "checkout": {

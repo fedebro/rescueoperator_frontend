@@ -59,18 +59,15 @@
       "PAID": "Pagato, in accredito",
       "CREDITED": "Accreditato",
       "FAILED": "Non riuscito",
-      "REFUNDED": "Rimborsato",
-      "REFUND_REQUESTED": "Rimborso in corso"
+      "REFUNDED": "Rimborsato"
     },
     "shop": {
       "title": "Ricarica Crediti",
       "subtitle": "Sostieni il gioco e dai una spinta alla tua centrale. Facoltativo, sempre.",
       "balance": "Saldo attuale",
       "purchasedBalance": "di cui acquistati: {credits} (usati per ultimi)",
-      "waiver": "Chiedo che i Crediti mi vengano consegnati subito e prendo atto che, usandoli, perdo il diritto di recesso.",
-      "waiverHint": "Se non li usi, hai 14 giorni per recedere ed essere rimborsato, dallo storico acquisti qui sotto. Dettagli nei",
+      "noRefund": "I Crediti arrivano subito dopo il pagamento e, una volta acquistati, non sono rimborsabili. Dettagli nei",
       "terms": "Termini di servizio",
-      "waiverRequired": "Per acquistare devi spuntare questa casella.",
       "packages": "Pacchetti di Crediti",
       "fairPlay": "I Crediti acquistati non sbloccano livelli né esperienza: la progressione si guadagna giocando.",
       "payment": "Il pagamento avviene su una pagina sicura del nostro fornitore; i prezzi includono l’IVA.",
@@ -91,8 +88,7 @@
         "date": "Data",
         "package": "Pacchetto",
         "price": "Prezzo",
-        "status": "Stato",
-        "refund": "Recesso"
+        "status": "Stato"
       },
       "savedCard": {
         "title": "Carta salvata",
@@ -110,16 +106,6 @@
         "charged": "Pagamento riuscito con la carta salvata",
         "declined": "La carta salvata è stata rifiutata. Riprova o usa un’altra carta.",
         "requiresCheckout": "La tua banca richiede una conferma: completa il pagamento nella pagina sicura."
-      },
-      "refund": {
-        "action": "Recedi e chiedi il rimborso",
-        "title": "Vuoi recedere da questo acquisto?",
-        "body": "Ti rimborsiamo {price} sul metodo di pagamento che hai usato, entro 14 giorni. I {credits} Crediti di questo acquisto vengono tolti subito dal saldo. Non devi dare motivazioni.",
-        "until": "Puoi farlo fino al {date}. Ordine {order}.",
-        "confirm": "Conferma recesso",
-        "done": "Richiesta di rimborso ricevuta",
-        "doneBody": "Ti abbiamo mandato la conferma via email.",
-        "refused": "Questo acquisto non è più rimborsabile: sono passati 14 giorni o i Crediti sono stati usati."
       }
     },
     "checkout": {

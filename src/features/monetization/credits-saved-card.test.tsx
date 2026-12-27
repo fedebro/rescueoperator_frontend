@@ -44,7 +44,8 @@ describe('saved card in the credit shop', () => {
     state.savedPaymentMethod.mockResolvedValue({ ...EMPTY, supported: false });
     show();
     await waitFor(() => expect(screen.queryByTestId('save-card')).toBeNull());
-    await screen.findByTestId('waiver');
+    expect(await screen.findByTestId('no-refund-notice')).toHaveTextContent('non sono rimborsabili');
+    expect(screen.queryByRole('checkbox')).toBeNull();
     await waitFor(() => expect(document.querySelector('.lucide-credit-card')).toBeNull());
   });
 

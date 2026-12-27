@@ -89,9 +89,7 @@ describe('monetization gate', () => {
     const w = world();
     const career = w.newCareer('gate@example.com', 'Gate');
     expect(isMonetizationUnlocked(career)).toBe(false);
-    expect(code(() => w.api.checkout(career, { packageId: 'PACK_S', withdrawalWaiverAccepted: true }))).toBe(
-      'NOT_UNLOCKED',
-    );
+    expect(code(() => w.api.checkout(career, { packageId: 'PACK_S' }))).toBe('NOT_UNLOCKED');
     expect(code(() => w.api.adStart(career))).toBe('NOT_UNLOCKED');
     w.organicPurchase(career);
     expect(isMonetizationUnlocked(career)).toBe(true);
@@ -103,9 +101,7 @@ describe('monetization gate', () => {
     w.organicPurchase(career);
     w.engine.state.featureFlags.creditShop = false;
     w.engine.state.featureFlags.rewardedAds = false;
-    expect(code(() => w.api.checkout(career, { packageId: 'PACK_S', withdrawalWaiverAccepted: true }))).toBe(
-      'FEATURE_DISABLED',
-    );
+    expect(code(() => w.api.checkout(career, { packageId: 'PACK_S' }))).toBe('FEATURE_DISABLED');
     expect(code(() => w.api.adStart(career))).toBe('FEATURE_DISABLED');
     expect(w.api.adsStatus(career).enabled).toBe(false);
   });
@@ -127,15 +123,13 @@ describe('credit shop', () => {
       expect(p.currency).toBe('EUR');
     }
   });
-  it('requires the withdrawal waiver and a known package', () => {
-    expect(code(() => w.api.checkout(career, { packageId: 'PACK_S' }))).toBe('VALIDATION_ERROR');
-    expect(code(() => w.api.checkout(career, { packageId: 'NOPE', withdrawalWaiverAccepted: true }))).toBe(
-      'PACKAGE_NOT_FOUND',
-    );
+  it('asks nothing but a known package', () => {
+    expect(code(() => w.api.checkout(career, { packageId: 'PACK_S' }))).toBe('NO_ERROR');
+    expect(code(() => w.api.checkout(career, { packageId: 'NOPE' }))).toBe('PACKAGE_NOT_FOUND');
   });
   it('credits exactly once when the webhook arrives (CREATED → CREDITED, ledger PURCHASE, purchased balance)', () => {
     const before = balance(career);
-    const result = w.api.checkout(career, { packageId: 'PACK_M', withdrawalWaiverAccepted: true });
+    const result = w.api.checkout(career, { packageId: 'PACK_M' });
     expect(CheckoutResult.safeParse(result).success).toBe(true);
     expect(result.checkoutUrl).toContain(`/game/credits/mock-checkout?purchase=${result.purchaseId}`);
     expect(w.api.purchases(career)[0]!.status).toBe('CREATED');
@@ -149,32 +143,15 @@ describe('credit shop', () => {
     expect(career.ledger[0]!.entryType).toBe('PURCHASE');
     expect(monetizationState(career).purchasedBalance).toBe('2800');
   });
-  it('lets the player withdraw while the purchased credits are unspent, once', () => {
-    const w = world();
-    const career = w.newCareer('refund@example.com', 'Dir Refund');
-    w.organicPurchase(career);
-    const { purchaseId } = w.api.checkout(career, { packageId: 'PACK_M', withdrawalWaiverAccepted: true });
-    const before = BigInt(career.summary.credits);
-    expect(w.api.purchases(career)[0]!.refundableUntil).toBeNull();
-    w.api.webhook({ type: 'checkout.session.completed', data: { purchaseId } });
-    expect(PurchaseDto.parse(w.api.purchases(career)[0]).refundableUntil).not.toBeNull();
-    const done = PurchaseDto.parse(w.api.requestRefund(career, purchaseId));
-    expect(done).toMatchObject({ status: 'CREDITED', refundableUntil: null });
-    expect(done.refundRequestedAt).not.toBeNull();
-    expect(BigInt(career.summary.credits)).toBe(before);
-    expect(monetizationState(career).purchasedBalance).toBe('0');
-    expect(() => w.api.requestRefund(career, purchaseId)).toThrow(MockError);
-  });
-
   it('marks an abandoned checkout FAILED without touching the balance', () => {
     const before = balance(career);
-    const { purchaseId } = w.api.checkout(career, { packageId: 'PACK_S', withdrawalWaiverAccepted: true });
+    const { purchaseId } = w.api.checkout(career, { packageId: 'PACK_S' });
     w.api.webhook({ type: 'checkout.session.expired', data: { purchaseId } });
     expect(w.api.purchases(career)[0]!.status).toBe('FAILED');
     expect(balance(career)).toBe(before);
   });
   it('spends earned credits before purchased ones', () => {
-    const { purchaseId } = w.api.checkout(career, { packageId: 'PACK_S', withdrawalWaiverAccepted: true });
+    const { purchaseId } = w.api.checkout(career, { packageId: 'PACK_S' });
     w.api.webhook({ type: 'checkout.session.completed', data: { purchaseId } });
     const earned = balance(career) - 1000n;
     w.engine.credit(career, -Number(earned - 10n), 'ADMIN_ADJUSTMENT');
@@ -199,25 +176,17 @@ describe('saved card', () => {
     expect(w.api.savedPaymentMethod(career)).toMatchObject({ present: true, brand: 'visa', last4: '4242' });
 
     const before = balance(career);
-    const result = w.api.checkoutSaved(career, { packageId: 'PACK_M', withdrawalWaiverAccepted: true });
+    const result = w.api.checkoutSaved(career, { packageId: 'PACK_M' });
     expect(result).toMatchObject({ status: 'CHARGED', checkoutUrl: null });
     expect(balance(career) - before).toBe(2800n);
     expect(w.api.purchases(career)[0]).toMatchObject({ status: 'CREDITED', packageId: 'PACK_M' });
   });
   it('refuses to charge a card that was never saved, or one that was removed', () => {
-    expect(
-      code(() => w.api.checkoutSaved(career, { packageId: 'PACK_S', withdrawalWaiverAccepted: true })),
-    ).toBe('NOT_FOUND');
+    expect(code(() => w.api.checkoutSaved(career, { packageId: 'PACK_S' }))).toBe('NOT_FOUND');
     w.api.saveCard(career);
     w.api.removeSavedCard(career);
     expect(w.api.savedPaymentMethod(career).present).toBe(false);
-    expect(
-      code(() => w.api.checkoutSaved(career, { packageId: 'PACK_S', withdrawalWaiverAccepted: true })),
-    ).toBe('NOT_FOUND');
-  });
-  it('requires the withdrawal waiver on a saved-card charge too', () => {
-    w.api.saveCard(career);
-    expect(code(() => w.api.checkoutSaved(career, { packageId: 'PACK_S' }))).toBe('VALIDATION_ERROR');
+    expect(code(() => w.api.checkoutSaved(career, { packageId: 'PACK_S' }))).toBe('NOT_FOUND');
   });
 });
 
