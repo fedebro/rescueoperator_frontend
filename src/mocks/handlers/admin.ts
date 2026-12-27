@@ -909,6 +909,31 @@ export const adminHandlers: DomainHandlers = (kit) => {
         return row;
       }),
     ),
+    http.get(
+      admin('/purchases/reviews'),
+      route((ctx) => {
+        reader(ctx);
+        const sp = query(ctx);
+        const state = sp.get('state');
+        const rows = (adminState(engine).paymentReviews ?? []).filter(
+          (r) => !state || (state === 'OPEN') === (r.resolvedAt === null),
+        );
+        return paged(kit, rows, sp);
+      }),
+    ),
+    http.post(
+      admin('/purchases/reviews/:id/resolve'),
+      command((ctx, body) => {
+        const by = actor(ctx, 'purchases.resolvePayment');
+        const reason = assertReason(body.reason);
+        const row = adminState(engine).paymentReviews?.find((r) => r.id === ctx.params.id);
+        if (!row) throw new MockError(404, 'NOT_FOUND', 'Payment review not found');
+        if (row.resolvedAt) throw new MockError(409, 'CONFLICT', 'This payment has already been dealt with');
+        Object.assign(row, { resolvedAt: iso(engine.now()), resolvedBy: by, note: reason });
+        audit(engine, by, 'payment.review_resolved', 'payment_event', row.id, reason);
+        return row;
+      }),
+    ),
 
     /* ───────────── audit ───────────── */
     http.get(

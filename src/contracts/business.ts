@@ -260,6 +260,18 @@ export const AdminPurchaseRow = z.object({
   /** Credits that could not be taken back after a refund because they were already spent (support follow-up). */
   clawbackResidue: Amount.optional(),
 });
+/** GET /purchases/reviews[?state] · ★POST /purchases/reviews/:id/resolve — genuine payments that were NOT credited (D-151). */
+export const AdminPaymentReviewRow = z.object({
+  id: z.string(),
+  reason: z.enum([
+    'UNKNOWN_PURCHASE', 'PROVIDER_MISMATCH', 'MODE_MISMATCH', 'LINK_MISMATCH', 'CURRENCY_MISMATCH', 'AMOUNT_MISMATCH', 'ALREADY_REFUNDED', 'CAREER_MISSING',
+  ]),
+  receivedAt: IsoDateTime, amountMinor: z.number().int().nullable(), currency: z.string().nullable(), providerRef: z.string().nullable(),
+  /** The purchase the payment named, when it exists: who it belongs to is a hint, the reference can be edited by the payer. */
+  purchaseId: publicId(IdPrefix.purchase).nullable(), packageId: z.string().nullable(), expectedMinor: z.number().int().nullable(),
+  email: z.string().nullable(), careerId: z.string().nullable(),
+  resolvedAt: IsoDateTime.nullable(), resolvedBy: z.string().nullable(), note: z.string().nullable(),
+});
 
 /* ───────────── admin: analytics ───────────── */
 export const AdminFunnelStep = z.object({ event: z.string(), count: z.number().int(), users: z.number().int(), conversion: z.number() });
@@ -297,6 +309,8 @@ export const WebhookAck = z.object({ received: z.boolean(), duplicate: z.boolean
 
 /** GET /shop/payment-method */
 export const SavedPaymentMethodDto = z.object({
+  /** False = this shop cannot save cards (payment links): hide the whole feature. Absent (older server) = supported. */
+  supported: z.boolean().optional(),
   present: z.boolean(),
   brand: z.string().nullable(),
   last4: z.string().nullable(),

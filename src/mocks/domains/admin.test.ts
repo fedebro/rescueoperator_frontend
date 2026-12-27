@@ -347,5 +347,13 @@ describe('admin mock — review lists', () => {
     expect(flagged.refundReview).toMatchObject({ by: SUPPORT, reason: 'Customer asked for a refund' });
     expect(await status(adminApi.markPurchaseForRefundReview(paid.id, 'Twice is not allowed'))).toBe(409);
     expect(await status(adminApi.approveReferral(review.id, 'Support cannot review'))).toBe(403);
+
+    const unmatched = (await adminApi.openPaymentReviews())[0]!;
+    expect(await status(adminApi.resolvePaymentReview(unmatched.id, 'Support cannot close'))).toBe(403);
+    signIn(SUPER);
+    const closed = await adminApi.resolvePaymentReview(unmatched.id, 'Refunded at the provider');
+    expect(closed).toMatchObject({ resolvedBy: SUPER, note: 'Refunded at the provider' });
+    expect(await adminApi.openPaymentReviews()).toEqual([]);
+    expect(await status(adminApi.resolvePaymentReview(unmatched.id, 'Twice is not allowed'))).toBe(409);
   });
 });

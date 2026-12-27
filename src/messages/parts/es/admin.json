@@ -540,7 +540,32 @@
       "flag": "Marcar para reembolso",
       "flagTitle": "¿Marcar esta compra para revisión de reembolso?",
       "flagBody": "No se mueve dinero: la compra entra en la lista de quien gestiona los reembolsos.",
-      "flagged": "Compra marcada"
+      "flagged": "Compra marcada",
+      "reviews": {
+        "title": "Pagos por revisar",
+        "subtitle": "El proveedor ha cobrado, pero el pago no coincide con lo vendido: no se han abonado Créditos.",
+        "received": "Recibido",
+        "reason": "Motivo",
+        "amount": "Pagado",
+        "expected": "Esperado",
+        "user": "Usuario indicado",
+        "providerRef": "Referencia del proveedor",
+        "empty": "Ningún pago por revisar",
+        "resolve": "Cerrar",
+        "resolveTitle": "¿Cerrar la revisión de este pago?",
+        "resolveBody": "Primero reembolsa el pago en el proveedor o abona los Créditos desde la ficha de la carrera. Escribe en el motivo lo que has hecho.",
+        "resolved": "Revisión cerrada",
+        "reasons": {
+          "UNKNOWN_PURCHASE": "Ninguna compra asociada",
+          "PROVIDER_MISMATCH": "Compra abierta con otro proveedor",
+          "MODE_MISMATCH": "Modo equivocado (prueba o real)",
+          "LINK_MISMATCH": "Pagado el enlace de otro paquete",
+          "CURRENCY_MISMATCH": "Moneda distinta",
+          "AMOUNT_MISMATCH": "Importe distinto",
+          "ALREADY_REFUNDED": "Ya reembolsado o disputado",
+          "CAREER_MISSING": "La carrera ya no existe"
+        }
+      }
     },
     "audit": {
       "title": "Registro de auditoría",

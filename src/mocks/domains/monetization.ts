@@ -161,6 +161,7 @@ export interface MonetizationApi {
   purchases(career: MockCareer): Purchase[];
   webhook(body: Record<string, unknown>): { received: true };
   savedPaymentMethod(career: MockCareer): {
+    supported: boolean;
     present: boolean;
     brand: string | null;
     last4: string | null;
@@ -297,6 +298,7 @@ export function installMonetization(engine: MockEngine): void {
   const savedPaymentMethod: MonetizationApi['savedPaymentMethod'] = (career) => {
     const card = monetizationState(career).savedCard;
     return {
+      supported: true,
       present: card.status === 'ACTIVE',
       brand: card.brand,
       last4: card.last4,

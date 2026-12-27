@@ -35,6 +35,7 @@ import {
   AdminIncidentRow,
   type AdminModerationDecisionBody,
   AdminModerationSummary,
+  AdminPaymentReviewRow,
   AdminPersonnelRow,
   AdminProgressionDto,
   AdminPurchaseRow,
@@ -95,6 +96,7 @@ export type AdminWeatherOverrideBody = z.infer<typeof AdminWeatherOverrideBody>;
 export type AdminGeodataRelease = z.infer<typeof AdminGeodataRelease>;
 export type AdminReferralRow = z.infer<typeof AdminReferralRow>;
 export type AdminPurchaseRow = z.infer<typeof AdminPurchaseRow>;
+export type AdminPaymentReviewRow = z.infer<typeof AdminPaymentReviewRow>;
 export type AdminSpawnIncidentRequest = z.infer<typeof AdminSpawnIncidentBody>;
 /* moderation & alliances (study 2026-10-06): these contracts export their types next to the schemas, so they are re-exported as is */
 export type {
@@ -121,6 +123,7 @@ export const ADMIN_PERMISSIONS = {
   'users.notes': 'SUPPORT',
   'users.roles': 'SUPER_ADMIN',
   'purchases.refundReview': 'SUPPORT',
+  'purchases.resolvePayment': 'GAME_ADMIN',
   'careers.creditAdjustment': 'GAME_ADMIN',
   'careers.creditAdjustmentLarge': 'SUPER_ADMIN',
   'careers.spawnIncident': 'GAME_ADMIN',
@@ -358,6 +361,18 @@ export const adminApi = {
     api.get('/admin/purchases', { query: { ...query, limit: LIMIT }, schema: list(AdminPurchaseRow) }),
   markPurchaseForRefundReview: (purchaseId: string, reason: string) =>
     api.command(`/admin/purchases/${id(purchaseId)}/refund-review`, { reason }, { schema: AdminPurchaseRow }),
+  /** Payments the provider took but the server did not credit (wrong link, amount, currency…). */
+  openPaymentReviews: () =>
+    api.get('/admin/purchases/reviews', {
+      query: { state: 'OPEN', limit: LIMIT },
+      schema: list(AdminPaymentReviewRow),
+    }),
+  resolvePaymentReview: (reviewId: string, reason: string) =>
+    api.command(
+      `/admin/purchases/reviews/${id(reviewId)}/resolve`,
+      { reason },
+      { schema: AdminPaymentReviewRow },
+    ),
 
   audit: (
     query: { actor?: string; action?: string; targetType?: string; targetId?: string },

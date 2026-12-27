@@ -540,7 +540,32 @@
       "flag": "Mark for refund review",
       "flagTitle": "Mark this purchase for refund review?",
       "flagBody": "No money moves: the purchase enters the queue of whoever handles refunds.",
-      "flagged": "Purchase flagged"
+      "flagged": "Purchase flagged",
+      "reviews": {
+        "title": "Payments to check",
+        "subtitle": "The provider took the money, but the payment does not match what was sold: no Credits were given.",
+        "received": "Received",
+        "reason": "Reason",
+        "amount": "Paid",
+        "expected": "Expected",
+        "user": "Named user",
+        "providerRef": "Provider reference",
+        "empty": "No payments to check",
+        "resolve": "Close",
+        "resolveTitle": "Close the check on this payment?",
+        "resolveBody": "First refund the payment at the provider, or add the Credits from the career page. Write what you did in the reason.",
+        "resolved": "Check closed",
+        "reasons": {
+          "UNKNOWN_PURCHASE": "No matching purchase",
+          "PROVIDER_MISMATCH": "Purchase opened with another provider",
+          "MODE_MISMATCH": "Wrong mode (test or live)",
+          "LINK_MISMATCH": "Paid the link of another package",
+          "CURRENCY_MISMATCH": "Different currency",
+          "AMOUNT_MISMATCH": "Different amount",
+          "ALREADY_REFUNDED": "Already refunded or disputed",
+          "CAREER_MISSING": "The career no longer exists"
+        }
+      }
     },
     "audit": {
       "title": "Audit log",

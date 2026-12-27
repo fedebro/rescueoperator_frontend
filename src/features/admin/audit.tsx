@@ -23,6 +23,7 @@ const TARGET_TYPES = [
   'geodata_release',
   'referral',
   'purchase',
+  'payment_event',
 ] as const;
 
 /** Append-only trail of every admin mutation: nothing here can be edited or deleted (Spec 18 §38). */

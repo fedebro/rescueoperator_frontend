@@ -1,15 +1,16 @@
 'use client';
 import * as React from 'react';
+import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { useQuery } from '@tanstack/react-query';
-import { CheckCircle2, CircleDashed, CreditCard, Search, Undo2, XCircle } from 'lucide-react';
-import { adminApi, type AdminPurchaseRow } from '@/lib/api/admin';
+import { CheckCircle2, CircleDashed, CreditCard, Search, TriangleAlert, Undo2, XCircle } from 'lucide-react';
+import { adminApi, type AdminPaymentReviewRow, type AdminPurchaseRow } from '@/lib/api/admin';
 import { qk } from '@/lib/api/query-keys';
 import { Button } from '@/components/ui/button';
 import { CreditAmount } from '@/components/ui/credit-amount';
 import type { Column } from '@/components/ui/data-table';
 import { Input } from '@/components/ui/input';
-import { EmptyState } from '@/components/ui/misc';
+import { EmptyState, SectionTitle } from '@/components/ui/misc';
 import { Select } from '@/components/ui/select';
 import { useReasonedAction } from './confirm-with-reason';
 import {
@@ -33,6 +34,119 @@ const STATUS_VISUAL = {
 } as const;
 const STATUSES = Object.keys(STATUS_VISUAL) as (keyof typeof STATUS_VISUAL)[];
 
+const priceOf = (locale: string, minor: number | null, currency: string | null): string =>
+  minor === null || !currency
+    ? '—'
+    : new Intl.NumberFormat(locale, { style: 'currency', currency }).format(minor / 100);
+
+/** Money taken by the provider that the server refused to turn into Credits: a person decides, then closes the row. */
+export function PaymentReviews() {
+  const t = useTranslations('admin.purchases.reviews');
+  const locale = useLocale();
+  const can = useCan();
+  const q = useQuery({
+    queryKey: qk.admin('purchases', 'reviews'),
+    queryFn: () => adminApi.openPaymentReviews(),
+  });
+  const resolve = useReasonedAction<AdminPaymentReviewRow>({
+    run: (row, reason) => adminApi.resolvePaymentReview(row.id, reason),
+    success: t('resolved'),
+    invalidate: [qk.admin('purchases')],
+  });
+  // Fixed widths: the button that closes a row must be on screen without scrolling sideways.
+  const columns: Column<AdminPaymentReviewRow>[] = [
+    { id: 'received', header: t('received'), width: '170px', cell: (r) => <DateCell iso={r.receivedAt} /> },
+    {
+      id: 'reason',
+      header: t('reason'),
+      width: 'minmax(275px,1fr)',
+      cell: (r) => <StateBadge tone="warning" icon={TriangleAlert} label={t(`reasons.${r.reason}`)} />,
+    },
+    {
+      id: 'amount',
+      header: t('amount'),
+      width: '80px',
+      align: 'right',
+      cell: (r) => priceOf(locale, r.amountMinor, r.currency),
+    },
+    {
+      id: 'expected',
+      header: t('expected'),
+      width: '160px',
+      cell: (r) => (r.packageId ? `${r.packageId} · ${priceOf(locale, r.expectedMinor, 'EUR')}` : '—'),
+    },
+    {
+      id: 'user',
+      header: t('user'),
+      width: '190px',
+      cell: (r) =>
+        r.careerId ? (
+          <Link
+            href={`/admin/careers/${r.careerId}`}
+            className="text-skyline underline-offset-4 hover:underline"
+          >
+            {r.email ?? r.careerId}
+          </Link>
+        ) : (
+          (r.email ?? '—')
+        ),
+    },
+    {
+      id: 'provider',
+      header: t('providerRef'),
+      width: '170px',
+      cell: (r) => (r.providerRef ? <IdCode value={r.providerRef} /> : '—'),
+    },
+  ];
+  // Nothing to decide = nothing on screen; a failed read must not look like an empty list.
+  if (!q.error && (q.data ?? []).length === 0) return null;
+  return (
+    <section aria-labelledby="payment-reviews-title" className="mb-6" data-testid="payment-reviews">
+      <SectionTitle className="mb-1">
+        <span id="payment-reviews-title">{t('title')}</span>
+      </SectionTitle>
+      <p className="text-muted mb-3 text-sm">{t('subtitle')}</p>
+      <QueryState loading={q.isLoading} error={q.error}>
+        <AdminTable
+          caption={t('title')}
+          columns={columns}
+          rows={q.data ?? []}
+          rowKey={(r) => r.id}
+          titleColumn="reason"
+          cardTitle={(r) => `${priceOf(locale, r.amountMinor, r.currency)} · ${t(`reasons.${r.reason}`)}`}
+          maxHeight="320px"
+          actionsWidth="90px"
+          actions={
+            can('purchases.resolvePayment')
+              ? (r) => (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="h-7"
+                    data-testid="resolve-payment"
+                    onClick={() =>
+                      resolve.ask(r, {
+                        title: t('resolveTitle'),
+                        description: t('resolveBody'),
+                        targetId: r.providerRef ?? r.id,
+                        confirmLabel: t('resolve'),
+                        tone: 'primary',
+                      })
+                    }
+                  >
+                    {t('resolve')}
+                  </Button>
+                )
+              : undefined
+          }
+          empty={<EmptyState title={t('empty')} />}
+        />
+      </QueryState>
+      {resolve.dialog}
+    </section>
+  );
+}
+
 /** Money never moves from here: refunds happen at the payment provider; the admin only flags a purchase for review. */
 export function AdminPurchases() {
   const t = useTranslations('admin.purchases');
@@ -50,8 +164,7 @@ export function AdminPurchases() {
     success: t('flagged'),
     invalidate: [qk.admin('purchases')],
   });
-  const money = (p: AdminPurchaseRow) =>
-    new Intl.NumberFormat(locale, { style: 'currency', currency: p.currency }).format(p.priceMinor / 100);
+  const money = (p: AdminPurchaseRow) => priceOf(locale, p.priceMinor, p.currency);
   const columns: Column<AdminPurchaseRow>[] = [
     {
       id: 'created',
@@ -146,6 +259,7 @@ export function AdminPurchases() {
           leading={<Search className="size-4" />}
         />
       </Heading>
+      <PaymentReviews />
       <QueryState loading={q.isLoading} error={q.error}>
         <AdminTable
           caption={t('title')}

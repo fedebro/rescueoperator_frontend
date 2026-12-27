@@ -540,7 +540,32 @@
       "flag": "Zur Erstattung markieren",
       "flagTitle": "Diesen Kauf zur Erstattungsprüfung markieren?",
       "flagBody": "Es fließt kein Geld: Der Kauf landet in der Liste derjenigen, die Erstattungen bearbeiten.",
-      "flagged": "Kauf markiert"
+      "flagged": "Kauf markiert",
+      "reviews": {
+        "title": "Zu prüfende Zahlungen",
+        "subtitle": "Der Anbieter hat das Geld erhalten, aber die Zahlung passt nicht zum Verkauf: Es wurden keine Credits gutgeschrieben.",
+        "received": "Eingegangen",
+        "reason": "Grund",
+        "amount": "Bezahlt",
+        "expected": "Erwartet",
+        "user": "Angegebener Nutzer",
+        "providerRef": "Referenz des Anbieters",
+        "empty": "Keine Zahlungen zu prüfen",
+        "resolve": "Schließen",
+        "resolveTitle": "Prüfung dieser Zahlung schließen?",
+        "resolveBody": "Erstatte die Zahlung zuerst beim Anbieter oder schreibe die Credits auf der Karriereseite gut. Gib im Grund an, was du getan hast.",
+        "resolved": "Prüfung geschlossen",
+        "reasons": {
+          "UNKNOWN_PURCHASE": "Kein passender Kauf",
+          "PROVIDER_MISMATCH": "Kauf bei einem anderen Anbieter eröffnet",
+          "MODE_MISMATCH": "Falscher Modus (Test oder echt)",
+          "LINK_MISMATCH": "Link eines anderen Pakets bezahlt",
+          "CURRENCY_MISMATCH": "Andere Währung",
+          "AMOUNT_MISMATCH": "Anderer Betrag",
+          "ALREADY_REFUNDED": "Bereits erstattet oder angefochten",
+          "CAREER_MISSING": "Die Karriere existiert nicht mehr"
+        }
+      }
     },
     "audit": {
       "title": "Audit-Protokoll",

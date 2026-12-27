@@ -540,7 +540,32 @@
       "flag": "Segnala per rimborso",
       "flagTitle": "Segnalare l’acquisto per la verifica del rimborso?",
       "flagBody": "Nessun denaro viene mosso: l’acquisto entra nella lista di chi gestisce i rimborsi.",
-      "flagged": "Acquisto segnalato"
+      "flagged": "Acquisto segnalato",
+      "reviews": {
+        "title": "Pagamenti da verificare",
+        "subtitle": "Il fornitore ha incassato, ma il pagamento non corrisponde a ciò che è stato venduto: nessun Credito è stato accreditato.",
+        "received": "Ricevuto",
+        "reason": "Motivo",
+        "amount": "Pagato",
+        "expected": "Atteso",
+        "user": "Utente indicato",
+        "providerRef": "Riferimento del fornitore",
+        "empty": "Nessun pagamento da verificare",
+        "resolve": "Chiudi",
+        "resolveTitle": "Chiudere la verifica di questo pagamento?",
+        "resolveBody": "Prima rimborsa il pagamento presso il fornitore, oppure accredita i Crediti dalla scheda della carriera. Nel motivo scrivi che cosa hai fatto.",
+        "resolved": "Verifica chiusa",
+        "reasons": {
+          "UNKNOWN_PURCHASE": "Nessun acquisto collegato",
+          "PROVIDER_MISMATCH": "Acquisto aperto con un altro fornitore",
+          "MODE_MISMATCH": "Modalità sbagliata (prova o reale)",
+          "LINK_MISMATCH": "Pagato il link di un altro pacchetto",
+          "CURRENCY_MISMATCH": "Valuta diversa",
+          "AMOUNT_MISMATCH": "Importo diverso",
+          "ALREADY_REFUNDED": "Già rimborsato o contestato",
+          "CAREER_MISSING": "La carriera non esiste più"
+        }
+      }
     },
     "audit": {
       "title": "Registro attività",

@@ -8,6 +8,7 @@ import type {
   AdminGeodataRelease,
   AdminIncidentRow,
   AdminPersonnelRow,
+  AdminPaymentReviewRow,
   AdminPurchaseRow,
   AdminReferralRow,
   AdminScheduledActionDetail,
@@ -59,6 +60,8 @@ export interface AdminState {
   geodata: AdminGeodataRelease[];
   referrals: AdminReferralRow[];
   purchases: AdminPurchaseRow[];
+  /** Optional: a state saved by an older mock does not have it. */
+  paymentReviews?: AdminPaymentReviewRow[];
   failedActions: FailedAction[];
   closedIncidents: ClosedIncident[];
   flagUpdates: Record<string, string>;
@@ -253,6 +256,24 @@ function seed(engine: MockEngine): AdminState {
         'pi_3QxF5Small',
         at(13),
       ),
+    ],
+    paymentReviews: [
+      {
+        id: '1',
+        reason: 'LINK_MISMATCH',
+        receivedAt: at(13),
+        amountMinor: 199,
+        currency: 'EUR',
+        providerRef: 'pi_3QxG8Swapped',
+        purchaseId: demoPurchaseId(6),
+        packageId: 'PACK_XXL',
+        expectedMinor: 4999,
+        email: 'marco.b@example.com',
+        careerId: null,
+        resolvedAt: null,
+        resolvedBy: null,
+        note: null,
+      },
     ],
     failedActions: [],
     closedIncidents: [],

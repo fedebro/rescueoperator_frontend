@@ -448,7 +448,9 @@ function CreditsContent() {
         ) : null}
       </Card>
 
-      <SavedCardCard careerId={careerId} card={savedCard.data} loading={savedCard.isLoading} />
+      {savedCard.data?.supported === false ? null : (
+        <SavedCardCard careerId={careerId} card={savedCard.data} loading={savedCard.isLoading} />
+      )}
 
       <Card className={cn('flex flex-col gap-2', waiverError && !waiver && 'border-danger')}>
         <label className="flex cursor-pointer items-start gap-3 text-sm">

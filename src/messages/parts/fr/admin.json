@@ -540,7 +540,32 @@
       "flag": "Signaler pour remboursement",
       "flagTitle": "Signaler cet achat pour vérification de remboursement ?",
       "flagBody": "Aucun argent ne bouge : l’achat entre dans la file de la personne chargée des remboursements.",
-      "flagged": "Achat signalé"
+      "flagged": "Achat signalé",
+      "reviews": {
+        "title": "Paiements à vérifier",
+        "subtitle": "Le prestataire a encaissé, mais le paiement ne correspond pas à ce qui a été vendu : aucun Crédit n’a été ajouté.",
+        "received": "Reçu",
+        "reason": "Motif",
+        "amount": "Payé",
+        "expected": "Attendu",
+        "user": "Utilisateur indiqué",
+        "providerRef": "Référence du prestataire",
+        "empty": "Aucun paiement à vérifier",
+        "resolve": "Clore",
+        "resolveTitle": "Clore la vérification de ce paiement ?",
+        "resolveBody": "Remboursez d’abord le paiement chez le prestataire, ou ajoutez les Crédits depuis la fiche de la carrière. Indiquez dans le motif ce que vous avez fait.",
+        "resolved": "Vérification close",
+        "reasons": {
+          "UNKNOWN_PURCHASE": "Aucun achat correspondant",
+          "PROVIDER_MISMATCH": "Achat ouvert chez un autre prestataire",
+          "MODE_MISMATCH": "Mauvais mode (test ou réel)",
+          "LINK_MISMATCH": "Lien d’un autre pack payé",
+          "CURRENCY_MISMATCH": "Devise différente",
+          "AMOUNT_MISMATCH": "Montant différent",
+          "ALREADY_REFUNDED": "Déjà remboursé ou contesté",
+          "CAREER_MISSING": "La carrière n’existe plus"
+        }
+      }
     },
     "audit": {
       "title": "Journal d’audit",
