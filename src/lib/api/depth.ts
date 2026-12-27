@@ -206,6 +206,8 @@ export const monetizationApi = {
       { schema: CheckoutResult },
     ),
   purchases: (careerId: string) => api.get(`${c(careerId)}/shop/purchases`, { schema: z.array(PurchaseDto) }),
+  requestRefund: (careerId: string, purchaseId: string) =>
+    api.command(`${c(careerId)}/shop/purchases/${purchaseId}/refund-request`, {}, { schema: PurchaseDto }),
   savedPaymentMethod: (careerId: string) =>
     api.get(`${c(careerId)}/shop/payment-method`, { schema: SavedPaymentMethodDto }),
   saveCard: (careerId: string) =>

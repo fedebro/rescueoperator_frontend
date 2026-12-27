@@ -78,6 +78,16 @@ test('gate → shop checkout → rewarded video → referral network', async ({ 
     await expect(page.locator('[data-status="CREDITED"]').first()).toContainText('Accreditato');
   });
 
+  await test.step('withdrawal: two steps from the purchase history, credits leave at once', async () => {
+    const before = await creditsOf(page);
+    await page.getByTestId('request-refund').first().click();
+    await expect(page.getByRole('dialog')).toContainText('4,99');
+    await page.getByTestId('confirm-refund').click();
+    await expect(page.locator('[data-status="REFUND_REQUESTED"]').first()).toContainText('Rimborso in corso');
+    await expect(page.getByTestId('request-refund')).toHaveCount(0);
+    await expect.poll(() => creditsOf(page)).toBe(before - 2800);
+  });
+
   await test.step('a cancelled checkout charges nothing', async () => {
     const before = await creditsOf(page);
     await page.getByTestId('waiver').click();

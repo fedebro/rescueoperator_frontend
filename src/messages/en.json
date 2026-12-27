@@ -117,7 +117,7 @@
       "nameHint": "3 to 24 characters: letters, numbers, spaces and . _ - ’",
       "nameInvalid": "Use 3 to 24 characters: letters, numbers, spaces and . _ - ’",
       "consents": "Consents",
-      "acceptTerms": "I accept the Terms of Service and have read the Privacy Policy",
+      "acceptTerms": "I accept the <terms>Terms of Service</terms> and have read the <privacy>Privacy Policy</privacy>",
       "confirmAge": "I confirm I am at least 14 years old",
       "marketing": "I’d like to receive game news and updates by email",
       "consentsRequired": "To continue you must accept the terms and confirm your age.",

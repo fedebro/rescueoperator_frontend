@@ -46,7 +46,8 @@ import { RewardedAdCard } from './ads/rewarded-card';
 import { useMonetizationPageGuard } from './gate';
 import { legalUrl } from './legal';
 import { formatPrice } from './money';
-import { PurchaseStatusChip } from './purchase-status';
+import { PurchaseStatusChip, purchaseState } from './purchase-status';
+import { RefundRequestButton } from './refund-request';
 
 type Package = z.infer<typeof CreditPackageDto>;
 type Purchase = z.infer<typeof PurchaseDto>;
@@ -191,9 +192,20 @@ export function PurchaseHistory({ purchases, packages }: { purchases: Purchase[]
     {
       id: 'status',
       header: t('status'),
-      width: '150px',
-      cell: (p) => <PurchaseStatusChip status={p.status} />,
+      width: '180px',
+      cell: (p) => <PurchaseStatusChip status={purchaseState(p)} />,
     },
+    // The column exists only while something can be refunded.
+    ...(purchases.some((p) => p.refundableUntil)
+      ? [
+          {
+            id: 'refund',
+            header: t('refund'),
+            width: '270px',
+            cell: (p: Purchase) => <RefundRequestButton purchase={p} />,
+          },
+        ]
+      : []),
   ];
   return desktop ? (
     <DataTable
@@ -209,7 +221,7 @@ export function PurchaseHistory({ purchases, packages }: { purchases: Purchase[]
       {purchases.map((p) => (
         <li
           key={p.id}
-          className="border-border bg-surface-2 flex items-center gap-3 rounded-md border p-3"
+          className="border-border bg-surface-2 flex flex-wrap items-center gap-3 rounded-md border p-3"
           data-testid="purchase-row"
         >
           <span className="min-w-0 flex-1">
@@ -219,7 +231,12 @@ export function PurchaseHistory({ purchases, packages }: { purchases: Purchase[]
             </span>
             <CreditAmount value={p.credits} label={tc('credits')} size="sm" />
           </span>
-          <PurchaseStatusChip status={p.status} />
+          <PurchaseStatusChip status={purchaseState(p)} />
+          {p.refundableUntil ? (
+            <span className="basis-full">
+              <RefundRequestButton purchase={p} />
+            </span>
+          ) : null}
         </li>
       ))}
     </ul>

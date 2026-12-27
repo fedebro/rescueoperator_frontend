@@ -22,6 +22,7 @@ import { Logo } from '@/components/brand/logo';
 import { BrandSplash } from '@/components/brand/splash';
 import { LanguageSelect } from '@/features/settings/language-select';
 import { useCatalogName } from '@/i18n/use-i18n-text';
+import { legalUrl } from '@/features/monetization/legal';
 import { FamilyBadge } from '@/design/icons';
 import {
   captureInviteCodeFromUrl,
@@ -88,6 +89,29 @@ const profileSchema = z.object({
   marketingConsent: z.boolean(),
 });
 type ProfileValues = z.input<typeof profileSchema>;
+
+/** Opens the document beside the form: following it must not tick the box nor lose what was typed. */
+function LegalLink({
+  doc,
+  locale,
+  children,
+}: {
+  doc: 'terms' | 'privacy';
+  locale: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={legalUrl(doc, locale)}
+      target="_blank"
+      rel="noreferrer"
+      className="text-skyline underline underline-offset-4"
+      data-testid={`legal-${doc}`}
+    >
+      {children}
+    </a>
+  );
+}
 
 export function AuthScreen() {
   const gateStatus = useSessionGate('anonymous-only');
@@ -373,7 +397,22 @@ export function AuthScreen() {
                 <legend className="sr-only">{t('profile.consents')}</legend>
                 {(
                   [
-                    ['acceptTerms', t('profile.acceptTerms'), true],
+                    [
+                      'acceptTerms',
+                      t.rich('profile.acceptTerms', {
+                        terms: (chunks) => (
+                          <LegalLink doc="terms" locale={locale}>
+                            {chunks}
+                          </LegalLink>
+                        ),
+                        privacy: (chunks) => (
+                          <LegalLink doc="privacy" locale={locale}>
+                            {chunks}
+                          </LegalLink>
+                        ),
+                      }),
+                      true,
+                    ],
                     ['confirmAge', t('profile.confirmAge'), true],
                     ['marketingConsent', t('profile.marketing'), false],
                   ] as const

@@ -1,8 +1,5 @@
-/**
- * Legal documents live on the marketing site (`/{locale}/legal/{doc}`), not in the game client.
- * `NEXT_PUBLIC_LANDING_URL` overrides the production origin (e.g. http://localhost:3100 locally).
- */
-const LANDING_URL = (process.env.NEXT_PUBLIC_LANDING_URL ?? 'https://rescuecontrol.com').replace(/\/+$/, '');
+import { env } from '@/lib/env';
 
-export const legalUrl = (doc: 'terms' | 'privacy', locale: string): string =>
-  `${LANDING_URL}/${locale}/legal/${doc}`;
+/** Legal documents live on the public site (`/{locale}/legal/{doc}`), not in the game client. */
+export const legalUrl = (doc: 'terms' | 'privacy' | 'community', locale: string): string =>
+  `${env.landingUrl.replace(/\/+$/, '')}/${locale}/legal/${doc}`;

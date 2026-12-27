@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/misc';
 import { resolveCatalogText, useCatalogMessages } from '@/i18n/catalog-texts';
-import { env } from '@/lib/env';
+import { legalUrl } from '@/features/monetization/legal';
 import { useAllianceMutation, useCommunityRules } from './hooks';
 
 const RULE_KEYS = ['respect', 'content', 'personalData', 'noLinks', 'stayInGame', 'report'] as const;
@@ -70,7 +70,7 @@ export function CommunityRulesDialog({
             </p>
           ))}
           <a
-            href={`${env.landingUrl}/legal/community`}
+            href={legalUrl('community', locale)}
             target="_blank"
             rel="noreferrer"
             className="text-link text-xs underline-offset-2 hover:underline"

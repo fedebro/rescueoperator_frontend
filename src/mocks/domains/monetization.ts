@@ -19,6 +19,7 @@ import { domainState } from './index';
  */
 type Package = z.infer<typeof CreditPackageDto>;
 type Purchase = z.infer<typeof PurchaseDto>;
+const REFUND_WINDOW_MS = 14 * 86_400_000;
 type AdsStatus = z.infer<typeof AdsStatusDto>;
 type Referral = z.infer<typeof ReferralDto>;
 type Target = z.infer<typeof SpeedupTarget>;
@@ -159,6 +160,7 @@ export interface MonetizationApi {
   packages(career: MockCareer): Package[];
   checkout(career: MockCareer, body: Record<string, unknown>): { purchaseId: string; checkoutUrl: string };
   purchases(career: MockCareer): Purchase[];
+  requestRefund(career: MockCareer, purchaseId: string): Purchase;
   webhook(body: Record<string, unknown>): { received: true };
   savedPaymentMethod(career: MockCareer): {
     supported: boolean;
@@ -245,6 +247,8 @@ export function installMonetization(engine: MockEngine): void {
       status: 'CREATED',
       createdAt: iso(engine.now()),
       completedAt: null,
+      refundableUntil: null,
+      refundRequestedAt: null,
     };
     monetizationState(career).purchases.unshift(purchase);
     engine.save();
@@ -282,6 +286,37 @@ export function installMonetization(engine: MockEngine): void {
     }
     engine.save();
     return { received: true };
+  };
+  /** 14 days from the credit, and the purchased Credits still unspent (same rule as the server). */
+  const purchases: MonetizationApi['purchases'] = (career) => {
+    const state = monetizationState(career);
+    return state.purchases.map((p) => {
+      const until = p.completedAt ? Date.parse(p.completedAt) + REFUND_WINDOW_MS : 0;
+      const open =
+        p.status === 'CREDITED' &&
+        !p.refundRequestedAt &&
+        engine.now() <= until &&
+        BigInt(state.purchasedBalance) >= BigInt(p.credits);
+      return {
+        ...p,
+        refundRequestedAt: p.refundRequestedAt ?? null,
+        refundableUntil: open ? iso(until) : null,
+      };
+    });
+  };
+  const requestRefund: MonetizationApi['requestRefund'] = (career, purchaseId) => {
+    const state = monetizationState(career);
+    const current = purchases(career).find((p) => p.id === purchaseId);
+    const purchase = state.purchases.find((p) => p.id === purchaseId);
+    if (!current || !purchase) throw new MockError(404, 'NOT_FOUND', 'Purchase not found');
+    if (!current.refundableUntil)
+      throw new MockError(409, 'CONFLICT', 'This purchase can no longer be refunded');
+    const left = BigInt(state.purchasedBalance) - BigInt(purchase.credits);
+    engine.credit(career, -Number(purchase.credits), 'REFUND');
+    state.purchasedBalance = String(left);
+    purchase.refundRequestedAt = iso(engine.now());
+    engine.save();
+    return purchases(career).find((p) => p.id === purchaseId)!;
   };
   // Earned credits are spent first: the purchased part can never exceed what is left of the balance.
   engine.hooks.creditsChanged.push((career, amount) => {
@@ -338,6 +373,8 @@ export function installMonetization(engine: MockEngine): void {
       status: 'CREATED',
       createdAt: iso(engine.now()),
       completedAt: null,
+      refundableUntil: null,
+      refundRequestedAt: null,
     };
     state.purchases.unshift(purchase);
     // The mock always confirms off-session (no SCA simulation): good enough for dev/demo purposes.
@@ -588,7 +625,8 @@ export function installMonetization(engine: MockEngine): void {
   apis.set(engine, {
     packages,
     checkout,
-    purchases: (career) => monetizationState(career).purchases,
+    purchases,
+    requestRefund,
     webhook,
     savedPaymentMethod,
     saveCard,

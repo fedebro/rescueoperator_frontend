@@ -65,6 +65,10 @@ export const CheckoutResult = z.object({ purchaseId: publicId(IdPrefix.purchase)
 export const PurchaseDto = z.object({
   id: publicId(IdPrefix.purchase), packageId: z.string(), credits: Amount, priceMinor: z.number().int(), currency: z.string(),
   status: z.enum(['CREATED', 'PAID', 'CREDITED', 'FAILED', 'REFUNDED']), createdAt: IsoDateTime, completedAt: IsoDateTime.nullable(),
+  /** Set only while the player may still withdraw (14 days, Credits unspent): the last moment to call ★POST …/refund-request. */
+  refundableUntil: IsoDateTime.nullable(),
+  /** The player withdrew: the Credits are gone and the money comes back when the provider confirms the refund (status REFUNDED). */
+  refundRequestedAt: IsoDateTime.nullable(),
 });
 
 /** ★POST /speedups — finish a managerial process now (never travel/intervention). */

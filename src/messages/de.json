@@ -117,7 +117,7 @@
       "nameHint": "3 bis 24 Zeichen: Buchstaben, Ziffern, Leerzeichen und . _ - ’",
       "nameInvalid": "Verwende 3 bis 24 Zeichen: Buchstaben, Ziffern, Leerzeichen und . _ - ’",
       "consents": "Einwilligungen",
-      "acceptTerms": "Ich akzeptiere die Nutzungsbedingungen und habe die Datenschutzerklärung gelesen",
+      "acceptTerms": "Ich akzeptiere die <terms>Nutzungsbedingungen</terms> und habe die <privacy>Datenschutzerklärung</privacy> gelesen",
       "confirmAge": "Ich bestätige, dass ich mindestens 14 Jahre alt bin",
       "marketing": "Ich möchte Neuigkeiten und Updates zum Spiel per E-Mail erhalten",
       "consentsRequired": "Um fortzufahren, musst du die Bedingungen akzeptieren und dein Alter bestätigen.",

@@ -149,6 +149,23 @@ describe('credit shop', () => {
     expect(career.ledger[0]!.entryType).toBe('PURCHASE');
     expect(monetizationState(career).purchasedBalance).toBe('2800');
   });
+  it('lets the player withdraw while the purchased credits are unspent, once', () => {
+    const w = world();
+    const career = w.newCareer('refund@example.com', 'Dir Refund');
+    w.organicPurchase(career);
+    const { purchaseId } = w.api.checkout(career, { packageId: 'PACK_M', withdrawalWaiverAccepted: true });
+    const before = BigInt(career.summary.credits);
+    expect(w.api.purchases(career)[0]!.refundableUntil).toBeNull();
+    w.api.webhook({ type: 'checkout.session.completed', data: { purchaseId } });
+    expect(PurchaseDto.parse(w.api.purchases(career)[0]).refundableUntil).not.toBeNull();
+    const done = PurchaseDto.parse(w.api.requestRefund(career, purchaseId));
+    expect(done).toMatchObject({ status: 'CREDITED', refundableUntil: null });
+    expect(done.refundRequestedAt).not.toBeNull();
+    expect(BigInt(career.summary.credits)).toBe(before);
+    expect(monetizationState(career).purchasedBalance).toBe('0');
+    expect(() => w.api.requestRefund(career, purchaseId)).toThrow(MockError);
+  });
+
   it('marks an abandoned checkout FAILED without touching the balance', () => {
     const before = balance(career);
     const { purchaseId } = w.api.checkout(career, { packageId: 'PACK_S', withdrawalWaiverAccepted: true });

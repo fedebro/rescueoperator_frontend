@@ -59,15 +59,16 @@
       "PAID": "Bezahlt, wird gutgeschrieben",
       "CREDITED": "Gutgeschrieben",
       "FAILED": "Fehlgeschlagen",
-      "REFUNDED": "Erstattet"
+      "REFUNDED": "Erstattet",
+      "REFUND_REQUESTED": "Erstattung läuft"
     },
     "shop": {
       "title": "Credits kaufen",
       "subtitle": "Unterstütze das Spiel und gib deiner Leitstelle Schwung. Immer freiwillig.",
       "balance": "Aktueller Kontostand",
       "purchasedBalance": "davon gekauft: {credits} (werden zuletzt ausgegeben)",
-      "waiver": "Ich verlange die sofortige Ausführung und verzichte auf mein Widerrufsrecht: Die Credits werden direkt nach der Zahlung geliefert.",
-      "waiverHint": "Digitale Inhalte werden sofort bereitgestellt. Details in den",
+      "waiver": "Ich verlange die sofortige Lieferung der Credits und nehme zur Kenntnis, dass ich mit ihrer Nutzung mein Widerrufsrecht verliere.",
+      "waiverHint": "Nutzt du sie nicht, kannst du 14 Tage lang im Kaufverlauf unten widerrufen und erhältst dein Geld zurück. Details in den",
       "terms": "Nutzungsbedingungen",
       "waiverRequired": "Zum Kaufen musst du dieses Kästchen ankreuzen.",
       "packages": "Credit-Pakete",
@@ -90,7 +91,8 @@
         "date": "Datum",
         "package": "Paket",
         "price": "Preis",
-        "status": "Zustand"
+        "status": "Zustand",
+        "refund": "Widerruf"
       },
       "savedCard": {
         "title": "Gespeicherte Karte",
@@ -108,6 +110,16 @@
         "charged": "Zahlung mit der gespeicherten Karte erfolgreich",
         "declined": "Die gespeicherte Karte wurde abgelehnt. Versuche es erneut oder nutze eine andere Karte.",
         "requiresCheckout": "Deine Bank verlangt eine zusätzliche Bestätigung: Schließe die Zahlung auf der sicheren Seite ab."
+      },
+      "refund": {
+        "action": "Vertrag widerrufen und Erstattung anfordern",
+        "title": "Diesen Kauf widerrufen?",
+        "body": "Wir erstatten {price} innerhalb von 14 Tagen auf die verwendete Zahlungsart. Die {credits} Credits aus diesem Kauf werden sofort von deinem Guthaben abgezogen. Du musst keinen Grund angeben.",
+        "until": "Möglich bis {date}. Bestellung {order}.",
+        "confirm": "Widerruf bestätigen",
+        "done": "Erstattungsanfrage erhalten",
+        "doneBody": "Wir haben dir eine Bestätigung per E-Mail geschickt.",
+        "refused": "Dieser Kauf kann nicht mehr erstattet werden: Die 14 Tage sind vorbei oder die Credits wurden genutzt."
       }
     },
     "checkout": {
