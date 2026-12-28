@@ -77,13 +77,15 @@ test('critical path: sign-up → career → first mission → reward → purchas
 
   let creditsAfterReward = 0;
   await test.step('outcome and reward arrive over the socket', async () => {
-    const modal = page.getByTestId('outcome-modal');
-    await expect(modal).toBeVisible({ timeout: 300_000 });
-    await expect(modal.getByTestId('outcome-stars')).toHaveAttribute('data-stars', /[0-3]/);
-    await expect(modal.getByTestId('outcome-net')).toContainText('+');
-    await page.getByTestId('outcome-continue').click();
-    await expect(modal).toBeHidden();
-    await expect(page.getByTestId('tutorial')).toHaveAttribute('data-step', 'BUY_VEHICLE');
+    // The first shift (D-148) shows its outcomes in the short card, not in the dialog.
+    const outcome = page.getByTestId('first-shift-outcome');
+    await expect(outcome).toBeVisible({ timeout: 300_000 });
+    await expect(outcome.getByTestId('first-shift-outcome-stars')).toHaveAttribute('data-stars', /[1-3]/);
+    await expect(outcome.getByTestId('first-shift-outcome-credits')).toContainText('+');
+    // Leave the guide here: the guided missions are primo-turno.spec's business.
+    await page.getByTestId('tutorial-skip').first().click();
+    await page.getByTestId('tutorial-skip-confirm-button').click();
+    await expect(page.getByTestId('tutorial')).toHaveCount(0);
     creditsAfterReward = await creditsOf(page);
     expect(creditsAfterReward).toBeGreaterThan(400);
     // From here on background missions may finish at any time: let their modals be dismissed automatically.
