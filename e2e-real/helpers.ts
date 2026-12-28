@@ -222,7 +222,9 @@ export async function createCareer(page: Page, city = process.env.E2E_CITY ?? 'P
     .first();
   await expect(result).toHaveAttribute('data-playable', 'true', { timeout: 30_000 });
   await result.click();
-  await expect(page.getByTestId('site-card')).toHaveCount(3, { timeout: 30_000 });
+  // Only real fire stations are offered (D-140): up to three, a single one where the town has just one.
+  await expect(page.getByTestId('site-card').first()).toBeVisible({ timeout: 30_000 });
+  expect(await page.getByTestId('site-card').count()).toBeLessThanOrEqual(3);
   await page.getByTestId('start-career').click();
   await expect(page).toHaveURL(/\/game$/, { timeout: 60_000 });
   await expect(page.getByTestId('topbar')).toBeVisible();
