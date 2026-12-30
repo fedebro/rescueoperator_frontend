@@ -365,6 +365,19 @@ describe('shop pieces', () => {
     fireEvent.click(within(card).getByTestId('buy-package'));
     expect(onBuy).toHaveBeenCalledTimes(1);
   });
+  it('shows the full price struck through only during a promotion', () => {
+    state.snapshot = world({ unlocked: true });
+    ui(
+      <ul>
+        <PackageCard pack={pack({ priceMinor: 399, listPriceMinor: 499 })} busy={false} onBuy={vi.fn()} />
+        <PackageCard pack={pack({ id: 'PACK_L', priceMinor: 999 })} busy={false} onBuy={vi.fn()} />
+      </ul>,
+    );
+    const [promo, normal] = screen.getAllByTestId('credit-package');
+    expect(within(promo!).getByTestId('package-list-price')).toHaveTextContent(/4,99\s€/);
+    expect(within(promo!).getByTestId('buy-package')).toHaveTextContent(/3,99\s€/);
+    expect(within(normal!).queryByTestId('package-list-price')).toBeNull();
+  });
   it('renders one-time packages that were already bought as unavailable, price still visible', () => {
     state.snapshot = world({ unlocked: true });
     ui(

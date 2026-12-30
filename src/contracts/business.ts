@@ -58,6 +58,8 @@ export const CoverageDto = z.object({
 export const CreditPackageDto = z.object({
   id: z.string(), credits: Amount, bonusCredits: Amount, priceMinor: z.number().int(), currency: z.string().length(3),
   label: I18nText, highlight: z.enum(['NONE', 'POPULAR', 'BEST_VALUE', 'STARTER']), oneTime: z.boolean(), available: z.boolean(),
+  /** Only during a promotion: the price without it. */
+  listPriceMinor: z.number().int().optional(),
 });
 /** ★POST /shop/checkout */
 export const CheckoutBody = z.object({ packageId: z.string() });

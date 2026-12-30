@@ -80,6 +80,7 @@
       "bonus": "{base} + {bonus} in omaggio",
       "buy": "Acquista · {price}",
       "buyFor": "Acquista {name} per {price}",
+      "listPrice": "Prezzo senza promozione",
       "alreadyBought": "Già acquistato",
       "unavailable": "Non disponibile al momento",
       "history": {

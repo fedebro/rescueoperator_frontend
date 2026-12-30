@@ -83,6 +83,10 @@ export function PackageCard({
   const bonus = parseAmount(pack.bonusCredits);
   const total = parseAmount(pack.credits) + bonus;
   const price = formatPrice(pack.priceMinor, pack.currency, locale);
+  const listPrice =
+    pack.listPriceMinor && pack.listPriceMinor > pack.priceMinor
+      ? formatPrice(pack.listPriceMinor, pack.currency, locale)
+      : null;
   return (
     <li
       className={cn(
@@ -119,6 +123,12 @@ export function PackageCard({
       </div>
       <p className="tabular text-fg mt-auto text-xl font-bold" data-testid="package-price">
         {price}
+        {listPrice ? (
+          <s className="text-muted ml-2 text-sm font-normal" data-testid="package-list-price">
+            <span className="sr-only">{t('listPrice')} </span>
+            {listPrice}
+          </s>
+        ) : null}
       </p>
       {pack.available ? (
         <div className="flex flex-col gap-1.5">
